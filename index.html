@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Color Changing Bulb</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        :root {
+            --bulb-color: #fff8a6;
+            --glow-color: #ffe600;
+            --deep-glow: #ff9900;
+
+            --ray-color: rgba(255, 230, 0, 0.35);
+
+            --background-color: #403a20;
+        }
+
+
+        body {
+
+            height: 100vh;
+
+            background: #111;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+
+            overflow: hidden;
+
+            transition: background 0.8s ease;
+        }
+
+
+       
+        .color-panel {
+
+            position: fixed;
+
+            left: 35px;
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            background: #222;
+
+            padding: 20px 15px;
+
+            border-radius: 22px;
+
+            display: flex;
+            flex-direction: column;
+
+            align-items: center;
+
+            gap: 15px;
+
+            box-shadow:
+                0 0 25px rgba(255,255,255,0.08);
+        }
+
+
+        .color-panel h3 {
+
+            color: white;
+
+            font-family: Arial, sans-serif;
+
+            font-size: 16px;
+
+            margin-bottom: 5px;
+        }
+
+
+        .color-btn {
+
+            width: 45px;
+            height: 45px;
+
+            border-radius: 50%;
+
+            border: 3px solid white;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+
+        .color-btn:hover {
+
+            transform: scale(1.2);
+
+            box-shadow:
+                0 0 15px currentColor;
+        }
+
+
+        .yellow {
+            background: #ffe600;
+        }
+
+
+        .blue {
+            background: #00aaff;
+        }
+
+
+        .red {
+            background: #ff3333;
+        }
+
+
+        .green {
+            background: #00ff88;
+        }
+
+
+        .purple {
+            background: #bb44ff;
+        }
+
+
+        .pink {
+            background: #ff4da6;
+        }
+
+
+
+     
+
+
+        .bulb-container {
+
+            position: relative;
+
+            display: flex;
+            flex-direction: column;
+
+            align-items: center;
+        }
+
+
+        
+
+
+        .wire {
+
+            width: 4px;
+            height: 150px;
+
+            background: #333;
+        }
+
+
+
+
+        .bulb {
+
+            width: 140px;
+            height: 140px;
+
+            background: #555;
+
+            border-radius: 50%;
+
+            position: relative;
+
+            transition: 0.5s;
+
+            z-index: 2;
+        }
+
+
+
+        
+
+
+        .bulb::after {
+
+            content: "";
+
+            position: absolute;
+
+            width: 70px;
+            height: 60px;
+
+            background: #777;
+
+            left: 35px;
+            top: 105px;
+
+            border-radius: 0 0 15px 15px;
+        }
+
+
+
+
+        .bulb.on {
+
+            background: var(--bulb-color);
+
+            box-shadow:
+
+                0 0 30px white,
+
+                0 0 60px var(--glow-color),
+
+                0 0 100px var(--deep-glow),
+
+                0 0 160px var(--deep-glow);
+
+
+            animation:
+
+                glow 1.5s infinite alternate;
+        }
+
+
+
+        @keyframes glow {
+
+
+            from {
+
+                box-shadow:
+
+                    0 0 30px white,
+
+                    0 0 60px var(--glow-color),
+
+                    0 0 100px var(--deep-glow);
+
+            }
+
+
+            to {
+
+                box-shadow:
+
+                    0 0 50px white,
+
+                    0 0 100px var(--glow-color),
+
+                    0 0 180px var(--deep-glow);
+
+            }
+
+        }
+
+
+
+        .rays {
+
+            position: absolute;
+
+            width: 350px;
+            height: 350px;
+
+            border-radius: 50%;
+
+
+            background:
+
+                radial-gradient(
+
+                    circle,
+
+                    var(--ray-color),
+
+                    transparent 70%
+
+                );
+
+
+            top: 100px;
+
+
+            opacity: 0;
+
+
+            transform: scale(0.5);
+
+
+            transition: 0.7s;
+        }
+
+
+
+        .rays.active {
+
+            opacity: 1;
+
+            transform: scale(1);
+
+
+            animation:
+
+                raysPulse 2s infinite alternate;
+        }
+
+
+
+        @keyframes raysPulse {
+
+
+            from {
+
+                transform: scale(0.9);
+
+                opacity: 0.6;
+
+            }
+
+
+            to {
+
+                transform: scale(1.2);
+
+                opacity: 1;
+
+            }
+
+        }
+
+
+
+
+
+        .switch {
+
+            margin-top: 100px;
+
+
+            width: 100px;
+            height: 45px;
+
+
+            background: #444;
+
+
+            border-radius: 30px;
+
+
+            padding: 5px;
+
+
+            cursor: pointer;
+
+
+            transition: 0.4s;
+        }
+
+
+
+        .switch-circle {
+
+            width: 35px;
+            height: 35px;
+
+
+            background: white;
+
+
+            border-radius: 50%;
+
+
+            transition: 0.4s;
+        }
+
+
+
+        .switch.active {
+
+            background:
+
+                var(--glow-color);
+        }
+
+
+
+        .switch.active .switch-circle {
+
+            transform:
+
+                translateX(55px);
+        }
+
+
+
+
+        h2 {
+
+            color: white;
+
+            margin-top: 20px;
+
+            font-family:
+
+                Arial, sans-serif;
+        }
+
+
+
+        
+
+        body.light {
+
+            background:
+
+                var(--background-color);
+        }
+
+
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+
+
+    <div class="color-panel">
+
+
+        <h3>Colors</h3>
+
+
+
+        
+
+
+        <button
+
+            class="color-btn yellow"
+
+            onclick="changeColor(
+
+                '#fff8a6',
+
+                '#ffe600',
+
+                '#ff9900',
+
+                'rgba(255,230,0,0.35)',
+
+                '#403a20'
+
+            )">
+
+        </button>
+
+
+
+        
+        <button
+
+            class="color-btn blue"
+
+            onclick="changeColor(
+
+                '#aeeaff',
+
+                '#00aaff',
+
+                '#0066ff',
+
+                'rgba(0,170,255,0.35)',
+
+                '#102b3d'
+
+            )">
+
+        </button>
+
+
+
+
+
+        <button
+
+            class="color-btn red"
+
+            onclick="changeColor(
+
+                '#ffaaaa',
+
+                '#ff3333',
+
+                '#990000',
+
+                'rgba(255,0,0,0.35)',
+
+                '#3d1515'
+
+            )">
+
+        </button>
+
+
+
+     
+
+
+        <button
+
+            class="color-btn green"
+
+            onclick="changeColor(
+
+                '#aaffcc',
+
+                '#00ff88',
+
+                '#008844',
+
+                'rgba(0,255,136,0.35)',
+
+                '#12382a'
+
+            )">
+
+        </button>
+
+
+
+      
+        <button
+
+            class="color-btn purple"
+
+            onclick="changeColor(
+
+                '#ddaaff',
+
+                '#bb44ff',
+
+                '#660099',
+
+                'rgba(187,68,255,0.35)',
+
+                '#2d163d'
+
+            )">
+
+        </button>
+
+
+
+      
+
+
+        <button
+
+            class="color-btn pink"
+
+            onclick="changeColor(
+
+                '#ffcce6',
+
+                '#ff4da6',
+
+                '#cc0066',
+
+                'rgba(255,77,166,0.35)',
+
+                '#3d172b'
+
+            )">
+
+        </button>
+
+
+    </div>
+
+
+
+
+
+
+    <div class="bulb-container">
+
+
+        <div class="wire"></div>
+
+
+        <div
+
+            class="rays"
+
+            id="rays">
+
+        </div>
+
+
+        <div
+
+            class="bulb"
+
+            id="bulb">
+
+        </div>
+
+
+    </div>
+
+
+
+
+
+    <div
+
+        class="switch"
+
+        id="switch"
+
+        onclick="toggleBulb()">
+
+
+        <div
+
+            class="switch-circle">
+
+        </div>
+
+
+    </div>
+
+
+
+    <h2 id="status">
+
+        Bulb is OFF
+
+    </h2>
+
+
+
+
+    <script>
+
+
+        
+
+
+        function toggleBulb() {
+
+
+            const bulb =
+
+                document.getElementById("bulb");
+
+
+            const rays =
+
+                document.getElementById("rays");
+
+
+            const switchBtn =
+
+                document.getElementById("switch");
+
+
+            const status =
+
+                document.getElementById("status");
+
+
+
+            bulb.classList.toggle("on");
+
+
+            rays.classList.toggle("active");
+
+
+            switchBtn.classList.toggle("active");
+
+
+            document.body.classList.toggle("light");
+
+
+
+            if (
+
+                bulb.classList.contains("on")
+
+            ) {
+
+
+                status.innerText =
+
+                    "Bulb is ON 💡";
+
+
+            }
+
+
+            else {
+
+
+                status.innerText =
+
+                    "Bulb is OFF";
+
+
+            }
+
+
+        }
+
+
+
+       
+
+
+        function changeColor(
+
+            bulbColor,
+
+            glowColor,
+
+            deepGlow,
+
+            rayColor,
+
+            backgroundColor
+
+        ) {
+
+
+            document.documentElement.style.setProperty(
+
+                "--bulb-color",
+
+                bulbColor
+
+            );
+
+
+
+            document.documentElement.style.setProperty(
+
+                "--glow-color",
+
+                glowColor
+
+            );
+
+
+
+            document.documentElement.style.setProperty(
+
+                "--deep-glow",
+
+                deepGlow
+
+            );
+
+
+
+            document.documentElement.style.setProperty(
+
+                "--ray-color",
+
+                rayColor
+
+            );
+
+
+
+            document.documentElement.style.setProperty(
+
+                "--background-color",
+
+                backgroundColor
+
+            );
+
+
+        }
+
+
+    </script>
+
+
+</body>
+
+</html> 
